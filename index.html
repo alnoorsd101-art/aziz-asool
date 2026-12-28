@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="متجر أصول - اكتشف منتجات مختارة بعناية وتسوق بسهولة." />
+  <meta name="theme-color" content="#173f35" />
+  <title>متجر أصول | تسوق بثقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">أهلاً بك في متجر أصول <span>•</span> تسوقك أسهل وأقرب</div>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">أ</span><span>أصول<small>اختيارات تستحقها</small></span></a>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#about">من نحن</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></label>
+      <button class="cart-button" id="cartToggle" aria-label="عرض السلة">السلة <span id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">تجربة تسوق مختلفة</span>
+        <h1>كل ما تحبه،<br><em>في مكان واحد.</em></h1>
+        <p>اكتشف مجموعة مختارة من المنتجات التي تجمع بين الجودة والقيمة. تسوق براحة، واختر ما يناسبك.</p>
+        <a class="primary-button" href="#products">تسوق الآن <span>←</span></a>
+        <div class="hero-note"><span class="note-icon">✓</span> طلب سهل ودفع عند الاستلام</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=85" alt="مجموعة منتجات وأزياء مختارة">
+        <div class="floating-card"><strong>اختيارات الأسبوع</strong><span>منتجات مميزة بانتظارك</span></div>
+      </div>
+    </section>
+    <section class="trust-strip" aria-label="مميزات المتجر">
+      <div><b>✦</b><span>منتجات مختارة</span></div><div><b>↗</b><span>تجربة تسوق سهلة</span></div><div><b>⌂</b><span>توصيل حتى بابك</span></div><div><b>♡</b><span>نهتم برضاك</span></div>
+    </section>
+    <section class="section categories-section" id="categories">
+      <div class="section-heading"><div><span class="eyebrow">تسوق حسب رغبتك</span><h2>اكتشف الأقسام</h2></div><p>ابدأ من القسم الأقرب لاهتماماتك.</p></div>
+      <div class="category-grid">
+        <a class="category-card" href="#products" data-category="الإلكترونيات"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80" alt="إلكترونيات"><span>الإلكترونيات</span></a>
+        <a class="category-card" href="#products" data-category="الأزياء"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="الأزياء"><span>الأزياء</span></a>
+        <a class="category-card" href="#products" data-category="المنزل"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="المنزل"><span>المنزل</span></a>
+        <a class="category-card" href="#products" data-category="الإكسسوارات"><img src="https://images.unsplash.com/photo-アクセサリー?auto=format&fit=crop&w=700&q=80" alt="الإكسسوارات"><span>الإكسسوارات</span></a>
+      </div>
+    </section>
+    <section class="section products-section" id="products">
+      <div class="section-heading"><div><span class="eyebrow">مختارة بعناية</span><h2>منتجات مميزة</h2></div><div class="filter-row"><button class="filter-chip active" data-filter="الكل">الكل</button><button class="filter-chip" data-filter="الإلكترونيات">الإلكترونيات</button><button class="filter-chip" data-filter="الأزياء">الأزياء</button><button class="filter-chip" data-filter="المنزل">المنزل</button></div></div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>لا توجد منتجات مطابقة لبحثك.</p>
+    </section>
+    <section class="promo-banner" id="about"><div><span class="eyebrow">أصول — اختيارك الذكي</span><h2>تسوق براحة،<br>واختر بثقة.</h2><p>نعمل على تقديم تجربة واضحة وبسيطة من لحظة اختيار المنتج حتى استلام طلبك.</p><a class="light-button" href="#products">اكتشف المنتجات</a></div><div class="promo-decoration">أصول</div></section>
+    <section class="newsletter"><div><span class="eyebrow">ابقَ على اطلاع</span><h2>كن أول من يعرف جديدنا</h2><p>تابع جديد المنتجات والعروض القادمة.</p></div><form id="newsletterForm"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required><button type="submit">اشتراك</button></form></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">أ</span><span>أصول<small>اختيارات تستحقها</small></span></a><p>© <span id="year"></span> متجر أصول. جميع الحقوق محفوظة.</p><a href="https://wa.me/" target="_blank" rel="noreferrer">تواصل معنا عبر واتساب</a></footer>
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات" aria-hidden="true"><div class="drawer-head"><h2>سلة مشترياتك</h2><button id="cartClose" aria-label="إغلاق">✕</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">سلتك فارغة حالياً.</p></div><div class="cart-summary"><div><span>الإجمالي</span><strong id="cartTotal">0 ج.س</strong></div><button class="primary-button checkout-button" id="checkoutButton">إتمام الطلب عبر واتساب</button><small>الدفع وتأكيد الطلب يتمان مع المتجر.</small></div></aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
