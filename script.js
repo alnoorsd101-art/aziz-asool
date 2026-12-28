@@ -1,4 +1,5 @@
 const products = [
+  {id:9,name:"ماكينة حلاقة شعر Geemy GM-6005",category:"العناية الشخصية",price:null,image:"https://static.wixstatic.com/media/175bb5_daba185157654deba48c7708bd58cb4b~mv2.webp/v1/fill/w_650%2Ch_651%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/175bb5_daba185157654deba48c7708bd58cb4b~mv2.webp",tag:"وصل حديثاً"},
   {id:1,name:"سماعة لاسلكية",category:"الإلكترونيات",price:28500,image:"https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=700&q=80",tag:"الأكثر طلباً"},
   {id:2,name:"ساعة بتصميم أنيق",category:"الإكسسوارات",price:42000,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",tag:"اختيار مميز"},
   {id:3,name:"حقيبة يومية",category:"الأزياء",price:36000,image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80",tag:"جديد"},
@@ -15,13 +16,13 @@ const formatPrice = value => new Intl.NumberFormat("ar-SD").format(value) + " ج
 function renderProducts(){
   const term = document.getElementById("searchInput").value.trim().toLowerCase();
   const shown = products.filter(p => (activeFilter === "الكل" || p.category === activeFilter) && (p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)));
-  grid.innerHTML = shown.map(p => `<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}</div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><span class="price">${formatPrice(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="أضف ${p.name} إلى السلة">+</button></div></div></article>`).join("");
+  grid.innerHTML = shown.map(p => `<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}</div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><span class="price">${p.price == null ? "السعر عند الطلب" : formatPrice(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="أضف ${p.name} إلى السلة">+</button></div></div></article>`).join("");
   document.getElementById("emptyState").hidden = shown.length !== 0;
 }
 function updateCart(){
   document.getElementById("cartCount").textContent = cart.reduce((sum,item)=>sum+item.qty,0);
-  document.getElementById("cartTotal").textContent = formatPrice(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
-  document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>`<div class="cart-item"><img src="${item.image}" alt=""><div class="cart-item-info"><strong>${item.name}</strong><small>${formatPrice(item.price)}</small><div class="quantity-controls"><button data-qty="${item.id}" data-delta="-1">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1">+</button></div></div></div>`).join("") : '<p class="cart-empty">سلتك فارغة حالياً.</p>';
+  document.getElementById("cartTotal").textContent = cart.some(item=>item.price == null) ? "يُحدد عند الطلب" : formatPrice(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
+  document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>`<div class="cart-item"><img src="${item.image}" alt=""><div class="cart-item-info"><strong>${item.name}</strong><small>${item.price == null ? "السعر عند الطلب" : formatPrice(item.price)}</small><div class="quantity-controls"><button data-qty="${item.id}" data-delta="-1">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1">+</button></div></div></div>`).join("") : '<p class="cart-empty">سلتك فارغة حالياً.</p>';
 }
 function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}
 function openCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);document.getElementById("cartOverlay").classList.toggle("open",open);document.getElementById("cartDrawer").setAttribute("aria-hidden",String(!open))}
@@ -36,9 +37,9 @@ document.getElementById("cartOverlay").addEventListener("click",()=>openCart(fal
 document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
 document.getElementById("checkoutButton").addEventListener("click",()=>{
   if(!cart.length){showToast("أضف بعض المنتجات أولاً");return}
-  const lines=cart.map(i=>`• ${i.name} × ${i.qty} — ${formatPrice(i.price*i.qty)}`).join("%0A");
-  const total=formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));
-  const message=encodeURIComponent(`مرحباً، أود طلب المنتجات التالية من متجر أصول:\n${cart.map(i=>`- ${i.name} × ${i.qty} — ${formatPrice(i.price*i.qty)}`).join("\n")}\nالإجمالي: ${total}\nالاسم:\nالعنوان:\nرقم الهاتف:`);
+  const lines=cart.map(i=>`• ${i.name} × ${i.qty} — ${i.price == null ? "السعر عند الطلب" : formatPrice(i.price*i.qty)}`).join("%0A");
+  const total=cart.some(i=>i.price == null) ? "يُحدد عند الطلب" : formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));
+  const message=encodeURIComponent(`مرحباً، أود طلب المنتجات التالية من متجر أصول:\n${cart.map(i=>`- ${i.name} × ${i.qty} — ${i.price == null ? "السعر عند الطلب" : formatPrice(i.price*i.qty)}`).join("\n")}\nالإجمالي: ${total}\nالاسم:\nالعنوان:\nرقم الهاتف:`);
   window.open("https://wa.me/?text="+message,"_blank","noopener");
 });
 document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();showToast("شكراً لاهتمامك! سيتم تفعيل الاشتراك عند ربط خدمة البريد.");e.target.reset()});
