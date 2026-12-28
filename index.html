@@ -14,7 +14,7 @@
 <body>
   <div class="announcement">أهلاً بك في متجر أصول <span>•</span> تسوقك أسهل وأقرب</div>
   <header class="site-header">
-    <a class="brand" href="#"><span class="brand-mark">أ</span><span>أصول<small>اختيارات تستحقها</small></span></a>
+    <a class="brand" href="#" aria-label="عزيز أصول"><img class="brand-logo" src="logo.svg" alt="شعار عزيز أصول"></a>
     <nav class="main-nav" aria-label="القائمة الرئيسية">
       <a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#about">من نحن</a>
     </nav>
@@ -58,7 +58,7 @@
     <section class="promo-banner" id="about"><div><span class="eyebrow">أصول — اختيارك الذكي</span><h2>تسوق براحة،<br>واختر بثقة.</h2><p>نعمل على تقديم تجربة واضحة وبسيطة من لحظة اختيار المنتج حتى استلام طلبك.</p><a class="light-button" href="#products">اكتشف المنتجات</a></div><div class="promo-decoration">أصول</div></section>
     <section class="newsletter"><div><span class="eyebrow">ابقَ على اطلاع</span><h2>كن أول من يعرف جديدنا</h2><p>تابع جديد المنتجات والعروض القادمة.</p></div><form id="newsletterForm"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required><button type="submit">اشتراك</button></form></section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">أ</span><span>أصول<small>اختيارات تستحقها</small></span></a><p>© <span id="year"></span> متجر أصول. جميع الحقوق محفوظة.</p><a href="https://wa.me/" target="_blank" rel="noreferrer">تواصل معنا عبر واتساب</a></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#" aria-label="عزيز أصول"><img class="brand-logo" src="logo.svg" alt="شعار عزيز أصول"></a><p>© <span id="year"></span> متجر أصول. جميع الحقوق محفوظة.</p><a href="https://wa.me/" target="_blank" rel="noreferrer">تواصل معنا عبر واتساب</a></footer>
   <div class="cart-overlay" id="cartOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات" aria-hidden="true"><div class="drawer-head"><h2>سلة مشترياتك</h2><button id="cartClose" aria-label="إغلاق">✕</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">سلتك فارغة حالياً.</p></div><div class="cart-summary"><div><span>الإجمالي</span><strong id="cartTotal">0 ج.س</strong></div><button class="primary-button checkout-button" id="checkoutButton">إتمام الطلب عبر واتساب</button><small>الدفع وتأكيد الطلب يتمان مع المتجر.</small></div></aside>
   <div class="toast" id="toast" role="status"></div>
