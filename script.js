@@ -1,0 +1,46 @@
+const products = [
+  {id:1,name:"سماعة لاسلكية",category:"الإلكترونيات",price:28500,image:"https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=700&q=80",tag:"الأكثر طلباً"},
+  {id:2,name:"ساعة بتصميم أنيق",category:"الإكسسوارات",price:42000,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",tag:"اختيار مميز"},
+  {id:3,name:"حقيبة يومية",category:"الأزياء",price:36000,image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80",tag:"جديد"},
+  {id:4,name:"مصباح طاولة",category:"المنزل",price:19500,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:5,name:"نظارة شمسية",category:"الإكسسوارات",price:22000,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:6,name:"حذاء رياضي",category:"الأزياء",price:55000,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",tag:"مميز"},
+  {id:7,name:"كاميرا صغيرة",category:"الإلكترونيات",price:78000,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:8,name:"مزهرية ديكور",category:"المنزل",price:16500,image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=700&q=80",tag:""}
+];
+let cart = [];
+let activeFilter = "الكل";
+const grid = document.getElementById("productGrid");
+const formatPrice = value => new Intl.NumberFormat("ar-SD").format(value) + " ج.س";
+function renderProducts(){
+  const term = document.getElementById("searchInput").value.trim().toLowerCase();
+  const shown = products.filter(p => (activeFilter === "الكل" || p.category === activeFilter) && (p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)));
+  grid.innerHTML = shown.map(p => `<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}</div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><span class="price">${formatPrice(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="أضف ${p.name} إلى السلة">+</button></div></div></article>`).join("");
+  document.getElementById("emptyState").hidden = shown.length !== 0;
+}
+function updateCart(){
+  document.getElementById("cartCount").textContent = cart.reduce((sum,item)=>sum+item.qty,0);
+  document.getElementById("cartTotal").textContent = formatPrice(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
+  document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>`<div class="cart-item"><img src="${item.image}" alt=""><div class="cart-item-info"><strong>${item.name}</strong><small>${formatPrice(item.price)}</small><div class="quantity-controls"><button data-qty="${item.id}" data-delta="-1">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1">+</button></div></div></div>`).join("") : '<p class="cart-empty">سلتك فارغة حالياً.</p>';
+}
+function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}
+function openCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);document.getElementById("cartOverlay").classList.toggle("open",open);document.getElementById("cartDrawer").setAttribute("aria-hidden",String(!open))}
+grid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(!btn)return;const product=products.find(p=>p.id===Number(btn.dataset.add));const existing=cart.find(i=>i.id===product.id);existing?existing.qty++:cart.push({...product,qty:1});updateCart();showToast("تمت إضافة المنتج إلى السلة")});
+document.getElementById("cartItems").addEventListener("click",e=>{const btn=e.target.closest("[data-qty]");if(!btn)return;const item=cart.find(i=>i.id===Number(btn.dataset.qty));item.qty+=Number(btn.dataset.delta);if(item.qty<=0)cart=cart.filter(i=>i.id!==item.id);updateCart()});
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===btn));renderProducts()}));
+document.querySelectorAll("[data-category]").forEach(card=>card.addEventListener("click",()=>{activeFilter=card.dataset.category;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));renderProducts()}));
+document.getElementById("cartToggle").addEventListener("click",()=>openCart(true));
+document.getElementById("cartClose").addEventListener("click",()=>openCart(false));
+document.getElementById("cartOverlay").addEventListener("click",()=>openCart(false));
+document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
+document.getElementById("checkoutButton").addEventListener("click",()=>{
+  if(!cart.length){showToast("أضف بعض المنتجات أولاً");return}
+  const lines=cart.map(i=>`• ${i.name} × ${i.qty} — ${formatPrice(i.price*i.qty)}`).join("%0A");
+  const total=formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));
+  const message=encodeURIComponent(`مرحباً، أود طلب المنتجات التالية من متجر أصول:\n${cart.map(i=>`- ${i.name} × ${i.qty} — ${formatPrice(i.price*i.qty)}`).join("\n")}\nالإجمالي: ${total}\nالاسم:\nالعنوان:\nرقم الهاتف:`);
+  window.open("https://wa.me/?text="+message,"_blank","noopener");
+});
+document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();showToast("شكراً لاهتمامك! سيتم تفعيل الاشتراك عند ربط خدمة البريد.");e.target.reset()});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();updateCart();
