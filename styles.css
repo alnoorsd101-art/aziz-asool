@@ -155,3 +155,13 @@ body::before{
 .reveal-image:nth-child(2){transition-delay:.08s}.reveal-image:nth-child(3){transition-delay:.16s}.reveal-image:nth-child(4){transition-delay:.24s}.reveal-image:nth-child(5){transition-delay:.32s}
 @media(max-width:700px){.visual-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual-tile,.visual-tile:nth-child(4),.visual-tile:nth-child(5){grid-column:span 1;min-height:180px}.visual-tile:last-child{grid-column:1/-1}.visual-tile>span{right:14px;bottom:14px}.visual-tile strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.visual-tile,.visual-tile img,.visual-tile::before,.visual-tile::after{transition:none!important;transform:none!important}}
+
+
+/* Performance: defer rendering of long sections until they approach the viewport. */
+#products,.visual-gallery,.showcase-section,.how-section,.reviews-section,.faq-section,.newsletter{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 620px;
+}
+/* Avoid reserving GPU layers for every product image. */
+.product-image img{will-change:auto}
+@media(max-width:600px){.hero-visual>img{animation:none}}
