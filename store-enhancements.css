@@ -1,0 +1,25 @@
+/* Storefront finishing layer — accessible, mobile-first enhancements. */
+.catalog-status{margin:-12px 0 20px;color:var(--muted);font-size:12px}
+.search-box{position:relative}
+.search-clear{display:none;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:#e8ebe5;color:var(--green);cursor:pointer;font-size:17px;line-height:1}
+.search-clear.is-visible{display:grid}
+.search-clear:focus-visible,.newsletter-contact:focus-visible,.share-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.details-button,.share-button{min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--green);font-size:11px;cursor:pointer;transition:background .2s,border-color .2s}
+.details-button:hover,.share-button:hover{border-color:var(--green);background:#f3f5f0}
+.share-button{margin-inline-start:6px}
+.product-card .product-info{gap:7px}
+.product-card .product-bottom{margin-top:3px}
+.newsletter-contact{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 20px;background:var(--green);color:#fff;border-radius:3px;font-size:13px;white-space:nowrap;transition:transform .2s,background .2s}
+.newsletter-contact:hover{background:var(--green2);transform:translateY(-2px)}
+.mobile-store-bar{display:none}
+@media(max-width:650px){
+ body{padding-bottom:72px}
+ .mobile-store-bar{position:fixed;z-index:30;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
+ .mobile-store-bar a,.mobile-store-bar button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:3px;font:600 12px var(--font-display);text-decoration:none}
+ .mobile-store-bar a{background:#f0f2ed;color:var(--green)}
+ .mobile-store-bar button{background:var(--green);color:#fff}
+ .newsletter{align-items:flex-start;flex-direction:column}
+ .newsletter-contact{width:100%}
+ .catalog-status{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.newsletter-contact,.details-button,.share-button{transition:none}}
