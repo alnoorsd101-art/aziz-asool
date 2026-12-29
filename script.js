@@ -7,7 +7,15 @@ const products = [
   {id:5,name:"نظارة شمسية",category:"الإكسسوارات",price:22000,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",tag:""},
   {id:6,name:"حذاء رياضي",category:"الأزياء",price:55000,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",tag:"مميز"},
   {id:7,name:"كاميرا صغيرة",category:"الإلكترونيات",price:78000,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",tag:""},
-  {id:8,name:"مزهرية ديكور",category:"المنزل",price:16500,image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=700&q=80",tag:""}
+  {id:8,name:"مزهرية ديكور",category:"المنزل",price:16500,image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:10,name:"سماعات رأس لاسلكية",category:"الإلكترونيات",price:null,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80",tag:"إضافة جديدة"},
+  {id:11,name:"حقيبة كتف كلاسيكية",category:"الأزياء",price:null,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",tag:"إضافة جديدة"},
+  {id:12,name:"حذاء يومي مريح",category:"الأزياء",price:null,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:13,name:"مصباح ديكور عصري",category:"المنزل",price:null,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:14,name:"ساعة يد كلاسيكية",category:"الإكسسوارات",price:null,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:15,name:"نظارة شمسية أنيقة",category:"الإكسسوارات",price:null,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:16,name:"كاميرا للتصوير",category:"الإلكترونيات",price:null,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",tag:""},
+  {id:17,name:"ديكور منزلي",category:"المنزل",price:null,image:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=700&q=80",tag:""}
 ];
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("aziz-asool-cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch { cart = []; }
