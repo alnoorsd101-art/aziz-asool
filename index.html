@@ -55,6 +55,16 @@
         <a class="category-card" href="#products" data-category="الإكسسوارات"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80" alt="الإكسسوارات"><span>الإكسسوارات</span></a>
       </div>
     </section>
+    <section class="section visual-gallery" id="visual-gallery">
+      <div class="section-heading"><div><span class="eyebrow">صور جديدة من أصول</span><h2>اكتشف تفاصيل أكثر</h2></div><p>مجموعة صور مرسومة خصيصاً بهوية المتجر.</p></div>
+      <div class="visual-gallery-grid">
+        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-electronics.svg" alt="رسم توضيحي للإلكترونيات"><span><small>تقنية يومية</small><strong>الإلكترونيات</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-fashion.svg" alt="رسم توضيحي لحقيبة أنيقة"><span><small>أناقة عملية</small><strong>الأزياء والحقائب</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-home.svg" alt="رسم توضيحي لديكور منزلي"><span><small>لمسات هادئة</small><strong>المنزل</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-accessories.svg" alt="رسم توضيحي لساعة وإكسسوار"><span><small>تفاصيل تكمّل أناقتك</small><strong>الإكسسوارات</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-sudanese-coffee.svg" alt="رسم توضيحي للقهوة السودانية"><span><small>من روح التراث</small><strong>القهوة السودانية</strong></span></a>
+      </div>
+    </section>
     <section class="section products-section" id="products">
       <div class="section-heading"><div><span class="eyebrow">مختارة بعناية</span><h2>منتجات مميزة</h2></div><div class="catalog-tools"><div class="filter-row"><button class="filter-chip active" data-filter="الكل">الكل</button><button class="filter-chip" data-filter="الإلكترونيات">الإلكترونيات</button><button class="filter-chip" data-filter="الأزياء">الأزياء</button><button class="filter-chip" data-filter="المنزل">المنزل</button><button class="filter-chip" data-filter="الإكسسوارات">الإكسسوارات</button><button class="filter-chip" data-filter="العناية الشخصية">العناية الشخصية</button><button class="filter-chip" data-filter="المفضلة">♡ المفضلة</button></div><label class="sort-control">ترتيب حسب <select id="sortSelect" aria-label="ترتيب المنتجات"><option value="default">الافتراضي</option><option value="price-asc">السعر: الأقل أولاً</option><option value="price-desc">السعر: الأعلى أولاً</option><option value="name">الاسم</option></select></label></div></div>
       <div class="product-grid" id="productGrid"></div>
@@ -107,5 +117,6 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات" aria-hidden="true"><div class="drawer-head"><h2>سلة مشترياتك</h2><button id="cartClose" aria-label="إغلاق">✕</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">سلتك فارغة حالياً.</p></div><div class="cart-summary"><div><span>الإجمالي</span><strong id="cartTotal">0 ج.س</strong></div><button class="primary-button checkout-button" id="checkoutButton">إتمام الطلب عبر واتساب</button><small>الدفع وتأكيد الطلب يتمان مع المتجر.</small></div></aside>
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
+  <script src="image-effects.js"></script>
 </body>
 </html>
