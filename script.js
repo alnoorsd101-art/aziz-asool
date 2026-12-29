@@ -10,6 +10,7 @@ const products = [
   {id:8,name:"مزهرية ديكور",category:"المنزل",price:16500,image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=700&q=80",tag:""}
 ];
 let cart = [];
+try { cart = JSON.parse(localStorage.getItem("aziz-asool-cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch { cart = []; }
 let activeFilter = "الكل";
 const grid = document.getElementById("productGrid");
 const formatPrice = value => new Intl.NumberFormat("ar-SD").format(value) + " ج.س";
@@ -20,6 +21,7 @@ function renderProducts(){
   document.getElementById("emptyState").hidden = shown.length !== 0;
 }
 function updateCart(){
+  try { localStorage.setItem("aziz-asool-cart", JSON.stringify(cart)); } catch {}
   document.getElementById("cartCount").textContent = cart.reduce((sum,item)=>sum+item.qty,0);
   document.getElementById("cartTotal").textContent = cart.some(item=>item.price == null) ? "يُحدد عند الطلب" : formatPrice(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
   document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>`<div class="cart-item"><img src="${item.image}" alt=""><div class="cart-item-info"><strong>${item.name}</strong><small>${item.price == null ? "السعر عند الطلب" : formatPrice(item.price)}</small><div class="quantity-controls"><button data-qty="${item.id}" data-delta="-1">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1">+</button></div></div></div>`).join("") : '<p class="cart-empty">سلتك فارغة حالياً.</p>';
@@ -34,6 +36,7 @@ document.querySelectorAll("[data-category]").forEach(card=>card.addEventListener
 document.getElementById("cartToggle").addEventListener("click",()=>openCart(true));
 document.getElementById("cartClose").addEventListener("click",()=>openCart(false));
 document.getElementById("cartOverlay").addEventListener("click",()=>openCart(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
 document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
 document.getElementById("checkoutButton").addEventListener("click",()=>{
   if(!cart.length){showToast("أضف بعض المنتجات أولاً");return}
