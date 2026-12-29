@@ -1,9 +1,10 @@
 /* Versioned, conservative cache: fresh HTML first, static shell cache for repeat visits. */
-const CACHE_NAME = "aziz-asool-shell-v2";
+const CACHE_NAME = "aziz-asool-shell-v3";
 const SHELL_FILES = [
   "/",
   "/index.html",
   "/styles.css",
+  "/brand-refresh.css",
   "/script.js",
   "/store-experience.js",
   "/image-effects.js",
