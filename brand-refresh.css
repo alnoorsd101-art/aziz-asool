@@ -96,3 +96,11 @@ img{max-width:100%}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Arabic typography pairing: Alexandria for display hierarchy, IBM Plex for reading. */
+:root{--font-display:"Alexandria","IBM Plex Sans Arabic",sans-serif;--font-body:"IBM Plex Sans Arabic",sans-serif}
+body{font-family:var(--font-body)}
+h1,h2,h3,.eyebrow,.brand,.primary-button,.cart-button,.filter-chip,.product-tag,.product-category,.price,.step-card>span,.floating-card strong{font-family:var(--font-display)}
+.hero h1,.section-heading h2,.newsletter h2{font-weight:700}
+.product-info h3,.step-card h3,.drawer-head h2,.product-dialog h2,.checkout-dialog h2{font-weight:600}
