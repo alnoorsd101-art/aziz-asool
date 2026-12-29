@@ -165,3 +165,25 @@ body::before{
 /* Avoid reserving GPU layers for every product image. */
 .product-image img{will-change:auto}
 @media(max-width:600px){.hero-visual>img{animation:none}}
+
+
+/* Product details and guided checkout dialogs */
+.store-dialog{width:min(560px,calc(100% - 28px));max-height:min(90dvh,820px);overflow:auto;border:1px solid #e8e5dc;border-radius:12px;padding:26px;background:#fff;color:var(--green);box-shadow:0 24px 80px #10251d38}
+.store-dialog::backdrop{background:#10251d99;backdrop-filter:blur(3px)}
+.dialog-close-form{display:flex;justify-content:flex-start;margin:-12px -10px 8px}
+.dialog-close{border:0;background:#f3f4ef;color:var(--green);width:36px;height:36px;border-radius:50%;font-size:24px;cursor:pointer}
+.dialog-product-image{width:100%;height:230px;object-fit:contain;background:#f6f5f0;border-radius:8px;margin-bottom:18px}
+.product-dialog h2,.checkout-dialog h2{font-size:23px;margin:8px 0;color:var(--green)}
+.dialog-product-price{font-size:17px;font-weight:700;color:var(--green)}
+.dialog-intro{font-size:13px;line-height:2;color:#68736b}
+.dialog-trust-note,.checkout-privacy{background:#f3f5ef;border-radius:7px;padding:12px;font-size:12px;line-height:1.8;color:#52645a}
+.dialog-add-button{width:100%}
+.details-button{width:100%;border:1px solid #dfe5dc;background:#fff;color:var(--green);border-radius:5px;padding:9px;margin:2px 0 10px;font:inherit;font-size:12px;cursor:pointer}
+.details-button:hover{background:#f1f4ee}
+.checkout-form{display:grid;gap:13px}
+.checkout-form>.eyebrow{margin-top:5px}
+.checkout-form>label{display:grid;gap:6px;font-size:12px;font-weight:600;color:#46574d}
+.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;border:1px solid #dfe3dc;border-radius:6px;padding:12px;background:#fff;color:#263d32;font:inherit;font-size:13px;outline-color:var(--gold)}
+.checkout-form textarea{resize:vertical}
+.checkout-submit{width:100%;margin:2px 0 0}
+@media(max-width:600px){.store-dialog{padding:20px}.dialog-product-image{height:190px}}
