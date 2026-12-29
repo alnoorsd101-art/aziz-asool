@@ -23,3 +23,6 @@
  .catalog-status{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){.newsletter-contact,.details-button,.share-button{transition:none}}
+
+.image-unavailable{display:grid;place-items:center;background:linear-gradient(135deg,#f0eee7,#e3e7df)}
+.image-unavailable::after{content:"صورة المنتج غير متاحة حالياً";padding:12px;color:#68736b;font-size:11px;text-align:center}
