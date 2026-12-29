@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="متجر أصول - اكتشف منتجات مختارة بعناية وتسوق بسهولة." />
-  <meta name="theme-color" content="#171717" />
+  <meta name="description" content="تسوّق من متجر عزيز أصول: إلكترونيات وأزياء وإكسسوارات ومنتجات للمنزل، مع طلب مباشر وتأكيد التفاصيل عبر واتساب." />
+  <meta name="theme-color" content="#173f35" />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:locale" content="ar_SD" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/assets/store-icon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
@@ -71,6 +73,7 @@
     </section>
     <section class="section products-section" id="products">
       <div class="section-heading"><div><span class="eyebrow">مختارة بعناية</span><h2>منتجات مميزة</h2></div><div class="catalog-tools"><div class="filter-row"><button class="filter-chip active" data-filter="الكل">الكل</button><button class="filter-chip" data-filter="الإلكترونيات">الإلكترونيات</button><button class="filter-chip" data-filter="الأزياء">الأزياء</button><button class="filter-chip" data-filter="الأحذية">الأحذية</button><button class="filter-chip" data-filter="المنزل">المنزل</button><button class="filter-chip" data-filter="الإكسسوارات">الإكسسوارات</button><button class="filter-chip" data-filter="العناية الشخصية">العناية الشخصية</button><button class="filter-chip" data-filter="المفضلة">♡ المفضلة</button></div><label class="sort-control">ترتيب حسب <select id="sortSelect" aria-label="ترتيب المنتجات"><option value="default">الافتراضي</option><option value="price-asc">السعر: الأقل أولاً</option><option value="price-desc">السعر: الأعلى أولاً</option><option value="name">الاسم</option></select></label></div></div>
+      <p class="catalog-status" id="catalogStatus" role="status" aria-live="polite"></p>
       <div class="product-grid" id="productGrid"></div>
       <p class="empty-state" id="emptyState" hidden>لا توجد منتجات مطابقة لبحثك.</p>
     </section>
@@ -114,7 +117,7 @@
       </div>
     </section>
     <section class="promo-banner" id="about"><div><span class="eyebrow">أصول — اختيارك الذكي</span><h2>تسوق براحة،<br>واختر بثقة.</h2><p>نعمل على تقديم تجربة واضحة وبسيطة من لحظة اختيار المنتج حتى استلام طلبك.</p><a class="light-button" href="#products">اكتشف المنتجات</a></div><div class="promo-decoration">أصول</div></section>
-    <section class="newsletter"><div><span class="eyebrow">ابقَ على اطلاع</span><h2>كن أول من يعرف جديدنا</h2><p>تابع جديد المنتجات والعروض القادمة.</p></div><form id="newsletterForm"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required><button type="submit">اشتراك</button></form></section>
+    <section class="newsletter"><div><span class="eyebrow">ابقَ على اطلاع</span><h2>هل تبحث عن منتج معين؟</h2><p>راسلنا مباشرة للاستفسار عن التوفر والأسعار وأحدث المنتجات.</p></div><a class="newsletter-contact" href="https://wa.me/249111040532?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA." target="_blank" rel="noopener noreferrer">استفسر عبر واتساب <span aria-hidden="true">←</span></a></section>
   </main>
   <footer class="site-footer"><a class="brand footer-brand" href="#" aria-label="عزيز أصول"><img loading="lazy" decoding="async" class="brand-logo" src="logo.svg?v=2" alt="شعار عزيز أصول"></a><p>© <span id="year"></span> متجر عزيز أصول. جميع الحقوق محفوظة.</p><a href="https://wa.me/249111040532" target="_blank" rel="noreferrer">تواصل معنا عبر واتساب</a></footer>
   <div class="cart-overlay" id="cartOverlay"></div>
@@ -123,5 +126,6 @@
   <script src="script.js"></script>
   <script src="store-experience.js"></script>
   <script src="image-effects.js"></script>
+  <script src="store-enhancements.js"></script>
 </body>
 </html>
