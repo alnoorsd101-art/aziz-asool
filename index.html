@@ -25,7 +25,7 @@
     </nav>
     <div class="header-actions">
       <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></label>
-      <button class="cart-button" id="cartToggle" aria-label="عرض السلة">السلة <span id="cartCount">0</span></button>
+      <button class="cart-button" id="cartToggle" aria-label="عرض السلة" aria-controls="cartDrawer">السلة <span id="cartCount">0</span></button>
       <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
     </div>
   </header>
@@ -56,14 +56,14 @@
       </div>
     </section>
     <section class="section products-section" id="products">
-      <div class="section-heading"><div><span class="eyebrow">مختارة بعناية</span><h2>منتجات مميزة</h2></div><div class="filter-row"><button class="filter-chip active" data-filter="الكل">الكل</button><button class="filter-chip" data-filter="الإلكترونيات">الإلكترونيات</button><button class="filter-chip" data-filter="الأزياء">الأزياء</button><button class="filter-chip" data-filter="المنزل">المنزل</button><button class="filter-chip" data-filter="العناية الشخصية">العناية الشخصية</button></div></div>
+      <div class="section-heading"><div><span class="eyebrow">مختارة بعناية</span><h2>منتجات مميزة</h2></div><div class="catalog-tools"><div class="filter-row"><button class="filter-chip active" data-filter="الكل">الكل</button><button class="filter-chip" data-filter="الإلكترونيات">الإلكترونيات</button><button class="filter-chip" data-filter="الأزياء">الأزياء</button><button class="filter-chip" data-filter="المنزل">المنزل</button><button class="filter-chip" data-filter="الإكسسوارات">الإكسسوارات</button><button class="filter-chip" data-filter="العناية الشخصية">العناية الشخصية</button><button class="filter-chip" data-filter="المفضلة">♡ المفضلة</button></div><label class="sort-control">ترتيب حسب <select id="sortSelect" aria-label="ترتيب المنتجات"><option value="default">الافتراضي</option><option value="price-asc">السعر: الأقل أولاً</option><option value="price-desc">السعر: الأعلى أولاً</option><option value="name">الاسم</option></select></label></div></div>
       <div class="product-grid" id="productGrid"></div>
       <p class="empty-state" id="emptyState" hidden>لا توجد منتجات مطابقة لبحثك.</p>
     </section>
     <section class="promo-banner" id="about"><div><span class="eyebrow">أصول — اختيارك الذكي</span><h2>تسوق براحة،<br>واختر بثقة.</h2><p>نعمل على تقديم تجربة واضحة وبسيطة من لحظة اختيار المنتج حتى استلام طلبك.</p><a class="light-button" href="#products">اكتشف المنتجات</a></div><div class="promo-decoration">أصول</div></section>
     <section class="newsletter"><div><span class="eyebrow">ابقَ على اطلاع</span><h2>كن أول من يعرف جديدنا</h2><p>تابع جديد المنتجات والعروض القادمة.</p></div><form id="newsletterForm"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required><button type="submit">اشتراك</button></form></section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#" aria-label="عزيز أصول"><img class="brand-logo" src="logo.svg?v=2" alt="شعار عزيز أصول"></a><p>© <span id="year"></span> متجر عزيز أصول. جميع الحقوق محفوظة.</p><a href="https://wa.me/" target="_blank" rel="noreferrer">تواصل معنا عبر واتساب</a></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#" aria-label="عزيز أصول"><img class="brand-logo" src="logo.svg?v=2" alt="شعار عزيز أصول"></a><p>© <span id="year"></span> متجر عزيز أصول. جميع الحقوق محفوظة.</p><a href="https://wa.me/249111040532" target="_blank" rel="noreferrer">تواصل معنا عبر واتساب</a></footer>
   <div class="cart-overlay" id="cartOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات" aria-hidden="true"><div class="drawer-head"><h2>سلة مشترياتك</h2><button id="cartClose" aria-label="إغلاق">✕</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">سلتك فارغة حالياً.</p></div><div class="cart-summary"><div><span>الإجمالي</span><strong id="cartTotal">0 ج.س</strong></div><button class="primary-button checkout-button" id="checkoutButton">إتمام الطلب عبر واتساب</button><small>الدفع وتأكيد الطلب يتمان مع المتجر.</small></div></aside>
   <div class="toast" id="toast" role="status"></div>
