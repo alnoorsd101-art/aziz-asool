@@ -1,5 +1,5 @@
 /* Versioned, conservative cache: fresh HTML first, static shell cache for repeat visits. */
-const CACHE_NAME = "aziz-asool-shell-v4";
+const CACHE_NAME = "aziz-asool-shell-v5";
 const SHELL_FILES = [
   "/",
   "/index.html",
@@ -11,11 +11,6 @@ const SHELL_FILES = [
   "/logo.svg",
   "/offline.html",
   "/assets/store-icon.svg",
-  "/assets/gallery-electronics.svg",
-  "/assets/gallery-fashion.svg",
-  "/assets/gallery-home.svg",
-  "/assets/gallery-accessories.svg",
-  "/assets/gallery-sudanese-coffee.svg"
 ];
 
 self.addEventListener("install", event => {
