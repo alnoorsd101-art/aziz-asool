@@ -12,35 +12,44 @@ const products = [
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("aziz-asool-cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch { cart = []; }
 let activeFilter = "الكل";
+let favorites = [];
+try { favorites = JSON.parse(localStorage.getItem("aziz-asool-favorites") || "[]"); if (!Array.isArray(favorites)) favorites = []; } catch { favorites = []; }
+let sortMode = "default";
 const grid = document.getElementById("productGrid");
 const formatPrice = value => new Intl.NumberFormat("ar-SD").format(value) + " ج.س";
 function renderProducts(){
   const term = document.getElementById("searchInput").value.trim().toLowerCase();
-  const shown = products.filter(p => (activeFilter === "الكل" || p.category === activeFilter) && (p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)));
-  grid.innerHTML = shown.map(p => `<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}</div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><span class="price">${p.price == null ? "السعر عند الطلب" : formatPrice(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="أضف ${p.name} إلى السلة">+</button></div></div></article>`).join("");
+  let shown = products.filter(p => (activeFilter === "الكل" || (activeFilter === "المفضلة" ? favorites.includes(p.id) : p.category === activeFilter)) && (p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)));
+  if (sortMode === "price-asc") shown.sort((a,b)=>(a.price ?? Number.MAX_SAFE_INTEGER)-(b.price ?? Number.MAX_SAFE_INTEGER));
+  if (sortMode === "price-desc") shown.sort((a,b)=>(b.price ?? -1)-(a.price ?? -1));
+  if (sortMode === "name") shown.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+  grid.innerHTML = shown.map(p => `<article class="product-card"><div class="product-image"><button class="favorite-button ${favorites.includes(p.id) ? "active" : ""}" data-favorite="${p.id}" aria-label="${favorites.includes(p.id) ? "إزالة من" : "إضافة إلى"} المفضلة" aria-pressed="${favorites.includes(p.id)}">♥</button><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}</div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><span class="price">${p.price == null ? "السعر عند الطلب" : formatPrice(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="أضف ${p.name} إلى السلة">+</button></div></div></article>`).join("");
   document.getElementById("emptyState").hidden = shown.length !== 0;
 }
 function updateCart(){
   try { localStorage.setItem("aziz-asool-cart", JSON.stringify(cart)); } catch {}
   document.getElementById("cartCount").textContent = cart.reduce((sum,item)=>sum+item.qty,0);
   document.getElementById("cartTotal").textContent = cart.some(item=>item.price == null) ? "يُحدد عند الطلب" : formatPrice(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
-  document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>`<div class="cart-item"><img src="${item.image}" alt=""><div class="cart-item-info"><strong>${item.name}</strong><small>${item.price == null ? "السعر عند الطلب" : formatPrice(item.price)}</small><div class="quantity-controls"><button data-qty="${item.id}" data-delta="-1">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1">+</button></div></div></div>`).join("") : '<p class="cart-empty">سلتك فارغة حالياً.</p>';
+  document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>`<div class="cart-item"><img src="${item.image}" alt=""><div class="cart-item-info"><strong>${item.name}</strong><small>${item.price == null ? "السعر عند الطلب" : formatPrice(item.price)}</small><div class="quantity-controls"><button data-qty="${item.id}" data-delta="-1" aria-label="تقليل الكمية">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1" aria-label="زيادة الكمية">+</button></div></div></div>`).join("") : '<p class="cart-empty">سلتك فارغة حالياً.</p>';
+  const clear=document.querySelector(".clear-cart");if(clear)clear.remove();if(cart.length){const b=document.createElement("button");b.className="clear-cart";b.textContent="إفراغ السلة";document.getElementById("cartItems").appendChild(b)}
 }
 function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}
 function openCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);document.getElementById("cartOverlay").classList.toggle("open",open);document.getElementById("cartDrawer").setAttribute("aria-hidden",String(!open))}
-grid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(!btn)return;const product=products.find(p=>p.id===Number(btn.dataset.add));const existing=cart.find(i=>i.id===product.id);existing?existing.qty++:cart.push({...product,qty:1});updateCart();showToast("تمت إضافة المنتج إلى السلة")});
+grid.addEventListener("click",e=>{const fav=e.target.closest("[data-favorite]");if(fav){const id=Number(fav.dataset.favorite);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("aziz-asool-favorites",JSON.stringify(favorites))}catch{}renderProducts();return}const btn=e.target.closest("[data-add]");if(!btn)return;const product=products.find(p=>p.id===Number(btn.dataset.add));const existing=cart.find(i=>i.id===product.id);existing?existing.qty++:cart.push({...product,qty:1});updateCart();showToast("تمت إضافة المنتج إلى السلة")});
 document.getElementById("cartItems").addEventListener("click",e=>{const btn=e.target.closest("[data-qty]");if(!btn)return;const item=cart.find(i=>i.id===Number(btn.dataset.qty));item.qty+=Number(btn.dataset.delta);if(item.qty<=0)cart=cart.filter(i=>i.id!==item.id);updateCart()});
 document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.getElementById("sortSelect").addEventListener("change",e=>{sortMode=e.target.value;renderProducts()});
 document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===btn));renderProducts()}));
 document.querySelectorAll("[data-category]").forEach(card=>card.addEventListener("click",()=>{activeFilter=card.dataset.category;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));renderProducts()}));
 document.getElementById("cartToggle").addEventListener("click",()=>openCart(true));
 document.getElementById("cartClose").addEventListener("click",()=>openCart(false));
+document.getElementById("cartDrawer").addEventListener("click",e=>{if(e.target.closest(".clear-cart")){cart=[];updateCart();showToast("تم إفراغ السلة")}});
 document.getElementById("cartOverlay").addEventListener("click",()=>openCart(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
 document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
+document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".main-nav").classList.remove("open")));
 document.getElementById("checkoutButton").addEventListener("click",()=>{
   if(!cart.length){showToast("أضف بعض المنتجات أولاً");return}
-  const lines=cart.map(i=>`• ${i.name} × ${i.qty} — ${i.price == null ? "السعر عند الطلب" : formatPrice(i.price*i.qty)}`).join("%0A");
   const total=cart.some(i=>i.price == null) ? "يُحدد عند الطلب" : formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));
   const message=encodeURIComponent(`مرحباً، أود طلب المنتجات التالية من متجر أصول:\n${cart.map(i=>`- ${i.name} × ${i.qty} — ${i.price == null ? "السعر عند الطلب" : formatPrice(i.price*i.qty)}`).join("\n")}\nالإجمالي: ${total}\nالاسم:\nالعنوان:\nرقم الهاتف:`);
   window.open("https://wa.me/249111040532?text="+message,"_blank","noopener");
