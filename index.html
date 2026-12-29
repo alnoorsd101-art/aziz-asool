@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="متجر أصول - اكتشف منتجات مختارة بعناية وتسوق بسهولة." />
   <meta name="theme-color" content="#173f35" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/store-icon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="عزيز أصول | تسوق بثقة" />
   <meta property="og:description" content="اكتشف منتجات مختارة بعناية وتسوق بسهولة من متجر عزيز أصول." />
@@ -14,12 +16,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=85" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="announcement">أهلاً بك في متجر أصول <span>•</span> تسوقك أسهل وأقرب</div>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="عزيز أصول"><img class="brand-logo" src="logo.svg?v=2" alt="شعار عزيز أصول"></a>
+    <a class="brand" href="#" aria-label="عزيز أصول"><img loading="lazy" decoding="async" class="brand-logo" src="logo.svg?v=2" alt="شعار عزيز أصول"></a>
     <nav class="main-nav" aria-label="القائمة الرئيسية">
       <a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#offers">مختاراتنا</a><a href="#how-to-order">كيف تطلب</a><a href="#about">من نحن</a>
     </nav>
@@ -39,7 +42,7 @@
         <div class="hero-note"><span class="note-icon">✓</span> طلب سهل ودفع عند الاستلام</div>
       </div>
       <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=85" alt="مجموعة منتجات وأزياء مختارة">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=85" alt="مجموعة منتجات وأزياء مختارة" width="1100" height="825" fetchpriority="high" decoding="async">
         <div class="floating-card"><strong>اختيارات الأسبوع</strong><span>منتجات مميزة بانتظارك</span></div>
       </div>
     </section>
@@ -49,20 +52,20 @@
     <section class="section categories-section" id="categories">
       <div class="section-heading"><div><span class="eyebrow">تسوق حسب رغبتك</span><h2>اكتشف الأقسام</h2></div><p>ابدأ من القسم الأقرب لاهتماماتك.</p></div>
       <div class="category-grid">
-        <a class="category-card" href="#products" data-category="الإلكترونيات"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80" alt="إلكترونيات"><span>الإلكترونيات</span></a>
-        <a class="category-card" href="#products" data-category="الأزياء"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="الأزياء"><span>الأزياء</span></a>
-        <a class="category-card" href="#products" data-category="المنزل"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="المنزل"><span>المنزل</span></a>
-        <a class="category-card" href="#products" data-category="الإكسسوارات"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80" alt="الإكسسوارات"><span>الإكسسوارات</span></a>
+        <a class="category-card" href="#products" data-category="الإلكترونيات"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80" alt="إلكترونيات"><span>الإلكترونيات</span></a>
+        <a class="category-card" href="#products" data-category="الأزياء"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="الأزياء"><span>الأزياء</span></a>
+        <a class="category-card" href="#products" data-category="المنزل"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="المنزل"><span>المنزل</span></a>
+        <a class="category-card" href="#products" data-category="الإكسسوارات"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80" alt="الإكسسوارات"><span>الإكسسوارات</span></a>
       </div>
     </section>
     <section class="section visual-gallery" id="visual-gallery">
       <div class="section-heading"><div><span class="eyebrow">صور جديدة من أصول</span><h2>اكتشف تفاصيل أكثر</h2></div><p>مجموعة صور مرسومة خصيصاً بهوية المتجر.</p></div>
       <div class="visual-gallery-grid">
-        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-electronics.svg" alt="رسم توضيحي للإلكترونيات"><span><small>تقنية يومية</small><strong>الإلكترونيات</strong></span></a>
-        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-fashion.svg" alt="رسم توضيحي لحقيبة أنيقة"><span><small>أناقة عملية</small><strong>الأزياء والحقائب</strong></span></a>
-        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-home.svg" alt="رسم توضيحي لديكور منزلي"><span><small>لمسات هادئة</small><strong>المنزل</strong></span></a>
-        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-accessories.svg" alt="رسم توضيحي لساعة وإكسسوار"><span><small>تفاصيل تكمّل أناقتك</small><strong>الإكسسوارات</strong></span></a>
-        <a class="visual-tile reveal-image" href="#products"><img src="assets/gallery-sudanese-coffee.svg" alt="رسم توضيحي للقهوة السودانية"><span><small>من روح التراث</small><strong>القهوة السودانية</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img loading="lazy" decoding="async" src="assets/gallery-electronics.svg" alt="رسم توضيحي للإلكترونيات"><span><small>تقنية يومية</small><strong>الإلكترونيات</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img loading="lazy" decoding="async" src="assets/gallery-fashion.svg" alt="رسم توضيحي لحقيبة أنيقة"><span><small>أناقة عملية</small><strong>الأزياء والحقائب</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img loading="lazy" decoding="async" src="assets/gallery-home.svg" alt="رسم توضيحي لديكور منزلي"><span><small>لمسات هادئة</small><strong>المنزل</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img loading="lazy" decoding="async" src="assets/gallery-accessories.svg" alt="رسم توضيحي لساعة وإكسسوار"><span><small>تفاصيل تكمّل أناقتك</small><strong>الإكسسوارات</strong></span></a>
+        <a class="visual-tile reveal-image" href="#products"><img loading="lazy" decoding="async" src="assets/gallery-sudanese-coffee.svg" alt="رسم توضيحي للقهوة السودانية"><span><small>من روح التراث</small><strong>القهوة السودانية</strong></span></a>
       </div>
     </section>
     <section class="section products-section" id="products">
@@ -112,7 +115,7 @@
     <section class="promo-banner" id="about"><div><span class="eyebrow">أصول — اختيارك الذكي</span><h2>تسوق براحة،<br>واختر بثقة.</h2><p>نعمل على تقديم تجربة واضحة وبسيطة من لحظة اختيار المنتج حتى استلام طلبك.</p><a class="light-button" href="#products">اكتشف المنتجات</a></div><div class="promo-decoration">أصول</div></section>
     <section class="newsletter"><div><span class="eyebrow">ابقَ على اطلاع</span><h2>كن أول من يعرف جديدنا</h2><p>تابع جديد المنتجات والعروض القادمة.</p></div><form id="newsletterForm"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required><button type="submit">اشتراك</button></form></section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#" aria-label="عزيز أصول"><img class="brand-logo" src="logo.svg?v=2" alt="شعار عزيز أصول"></a><p>© <span id="year"></span> متجر عزيز أصول. جميع الحقوق محفوظة.</p><a href="https://wa.me/249111040532" target="_blank" rel="noreferrer">تواصل معنا عبر واتساب</a></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#" aria-label="عزيز أصول"><img loading="lazy" decoding="async" class="brand-logo" src="logo.svg?v=2" alt="شعار عزيز أصول"></a><p>© <span id="year"></span> متجر عزيز أصول. جميع الحقوق محفوظة.</p><a href="https://wa.me/249111040532" target="_blank" rel="noreferrer">تواصل معنا عبر واتساب</a></footer>
   <div class="cart-overlay" id="cartOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات" aria-hidden="true"><div class="drawer-head"><h2>سلة مشترياتك</h2><button id="cartClose" aria-label="إغلاق">✕</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">سلتك فارغة حالياً.</p></div><div class="cart-summary"><div><span>الإجمالي</span><strong id="cartTotal">0 ج.س</strong></div><button class="primary-button checkout-button" id="checkoutButton">إتمام الطلب عبر واتساب</button><small>الدفع وتأكيد الطلب يتمان مع المتجر.</small></div></aside>
   <div class="toast" id="toast" role="status"></div>
