@@ -21,7 +21,7 @@
   <header class="site-header">
     <a class="brand" href="#" aria-label="عزيز أصول"><img class="brand-logo" src="logo.svg?v=2" alt="شعار عزيز أصول"></a>
     <nav class="main-nav" aria-label="القائمة الرئيسية">
-      <a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#about">من نحن</a>
+      <a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#offers">مختاراتنا</a><a href="#how-to-order">كيف تطلب</a><a href="#about">من نحن</a>
     </nav>
     <div class="header-actions">
       <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></label>
@@ -59,6 +59,45 @@
       <div class="section-heading"><div><span class="eyebrow">مختارة بعناية</span><h2>منتجات مميزة</h2></div><div class="catalog-tools"><div class="filter-row"><button class="filter-chip active" data-filter="الكل">الكل</button><button class="filter-chip" data-filter="الإلكترونيات">الإلكترونيات</button><button class="filter-chip" data-filter="الأزياء">الأزياء</button><button class="filter-chip" data-filter="المنزل">المنزل</button><button class="filter-chip" data-filter="الإكسسوارات">الإكسسوارات</button><button class="filter-chip" data-filter="العناية الشخصية">العناية الشخصية</button><button class="filter-chip" data-filter="المفضلة">♡ المفضلة</button></div><label class="sort-control">ترتيب حسب <select id="sortSelect" aria-label="ترتيب المنتجات"><option value="default">الافتراضي</option><option value="price-asc">السعر: الأقل أولاً</option><option value="price-desc">السعر: الأعلى أولاً</option><option value="name">الاسم</option></select></label></div></div>
       <div class="product-grid" id="productGrid"></div>
       <p class="empty-state" id="emptyState" hidden>لا توجد منتجات مطابقة لبحثك.</p>
+    </section>
+    <section class="section showcase-section" id="offers">
+      <div class="section-heading"><div><span class="eyebrow">تصفح واستلهم</span><h2>مختارات تناسب يومك</h2></div><p>أفكار ومنتجات تضيف لمسة جميلة إلى تفاصيلك اليومية.</p></div>
+      <div class="showcase-grid">
+        <a class="showcase-card showcase-large" href="#products"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85" alt="ساعة يد أنيقة" loading="lazy"><span><small>أناقة كل يوم</small><strong>إكسسوارات بتفاصيل مميزة</strong></span></a>
+        <a class="showcase-card" href="#products"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85" alt="سماعات رأس" loading="lazy"><span><small>تقنية وصوت</small><strong>اختياراتك التقنية</strong></span></a>
+        <a class="showcase-card" href="#products"><img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=85" alt="ديكور منزلي" loading="lazy"><span><small>لمسة للمنزل</small><strong>تفاصيل تصنع الفرق</strong></span></a>
+      </div>
+    </section>
+    <section class="benefits-band" aria-label="مميزات التسوق من أصول">
+      <div><b>01</b><strong>اختيار سهل</strong><span>تصفح الأقسام واعثر على ما تبحث عنه.</span></div>
+      <div><b>02</b><strong>طلب مباشر</strong><span>أرسل طلبك إلى المتجر عبر واتساب.</span></div>
+      <div><b>03</b><strong>تأكيد الطلب</strong><span>نتواصل معك لتأكيد التفاصيل والتوصيل.</span></div>
+    </section>
+    <section class="section how-section" id="how-to-order">
+      <div class="section-heading"><div><span class="eyebrow">خطوات بسيطة</span><h2>كيف تطلب من أصول؟</h2></div><p>من اختيار المنتج إلى تأكيد طلبك، خطوات واضحة وسهلة.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span>١</span><h3>اختر منتجاتك</h3><p>تصفح المنتجات وأضف ما يعجبك إلى سلة المشتريات.</p></article>
+        <article class="step-card"><span>٢</span><h3>أرسل الطلب</h3><p>اضغط إتمام الطلب لتنتقل إلى واتساب مع تفاصيل السلة.</p></article>
+        <article class="step-card"><span>٣</span><h3>أكد التفاصيل</h3><p>أرسل اسمك وموقعك وسنتواصل معك لتأكيد الطلب.</p></article>
+      </div>
+    </section>
+    <section class="reviews-section">
+      <div class="section-heading"><div><span class="eyebrow">تجربة واضحة</span><h2>تسوق بثقة وراحة</h2></div><p>نحرص على أن تكون خطوات التسوق سهلة ومباشرة.</p></div>
+      <div class="review-cards">
+        <article><span class="review-stars">★★★★★</span><p>واجهة بسيطة تساعدك على الوصول للمنتجات وإرسال الطلب بسهولة.</p><strong>تجربة تسوق سهلة</strong></article>
+        <article><span class="review-stars">★★★★★</span><p>يمكنك مراجعة المنتجات والكميات في السلة قبل إرسال طلبك.</p><strong>تفاصيل واضحة</strong></article>
+        <article><span class="review-stars">★★★★★</span><p>التواصل المباشر عبر واتساب يجعل تأكيد التفاصيل أكثر سهولة.</p><strong>تواصل مباشر</strong></article>
+      </div>
+      <p class="reviews-note">هذه مميزات تجربة المتجر وليست تقييمات من عملاء فعليين.</p>
+    </section>
+    <section class="section faq-section" id="faq">
+      <div class="section-heading"><div><span class="eyebrow">نجيب عن استفساراتك</span><h2>الأسئلة الشائعة</h2></div></div>
+      <div class="faq-list">
+        <details><summary>كيف أرسل طلب شراء؟</summary><p>أضف المنتجات إلى السلة ثم اضغط «إتمام الطلب عبر واتساب» لإرسال تفاصيل طلبك إلى المتجر.</p></details>
+        <details><summary>هل يمكنني تعديل الكمية أو حذف منتج؟</summary><p>نعم، يمكنك زيادة الكمية أو تقليلها أو حذف المنتج مباشرة من سلة المشتريات قبل إرسال الطلب.</p></details>
+        <details><summary>كيف أعرف تكلفة التوصيل؟</summary><p>يتم تأكيد تكلفة التوصيل وموعده عند التواصل مع المتجر بعد إرسال الطلب.</p></details>
+        <details><summary>هل الأسعار المعروضة نهائية؟</summary><p>الأسعار الظاهرة للمنتجات المسعّرة، أما المنتجات المكتوب عليها «السعر عند الطلب» فيتم تأكيد سعرها عبر واتساب.</p></details>
+      </div>
     </section>
     <section class="promo-banner" id="about"><div><span class="eyebrow">أصول — اختيارك الذكي</span><h2>تسوق براحة،<br>واختر بثقة.</h2><p>نعمل على تقديم تجربة واضحة وبسيطة من لحظة اختيار المنتج حتى استلام طلبك.</p><a class="light-button" href="#products">اكتشف المنتجات</a></div><div class="promo-decoration">أصول</div></section>
     <section class="newsletter"><div><span class="eyebrow">ابقَ على اطلاع</span><h2>كن أول من يعرف جديدنا</h2><p>تابع جديد المنتجات والعروض القادمة.</p></div><form id="newsletterForm"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required><button type="submit">اشتراك</button></form></section>
