@@ -134,3 +134,24 @@ body::before{
     transition-duration:.01ms!important;
   }
 }
+
+
+/* New image gallery and visible motion effects */
+.visual-gallery{background:linear-gradient(135deg,rgba(246,243,234,.96),rgba(237,242,234,.94))}
+.visual-gallery-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.visual-tile{grid-column:span 2;min-height:235px;position:relative;display:block;overflow:hidden;border-radius:12px;background:#e9e5d9;isolation:isolate;box-shadow:0 9px 26px rgba(24,55,43,.08);transform:translateY(28px);opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.2,1),box-shadow .35s ease}
+.visual-tile:nth-child(4),.visual-tile:nth-child(5){grid-column:span 3}
+.visual-tile.is-visible{opacity:1;transform:translateY(0)}
+.visual-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.visual-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,37,29,.78),transparent 68%);opacity:.82;transition:opacity .4s ease}
+.visual-tile::before{content:"";position:absolute;z-index:2;top:-80%;left:-65%;width:35%;height:260%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transition:left .85s ease}
+.visual-tile:hover{box-shadow:0 20px 42px rgba(24,55,43,.18);transform:translateY(-8px) scale(1.012)}
+.visual-tile:hover img{transform:scale(1.105) rotate(-.7deg);filter:saturate(1.12) contrast(1.02)}
+.visual-tile:hover::before{left:140%}
+.visual-tile:hover::after{opacity:.96}
+.visual-tile>span{position:absolute;z-index:3;right:22px;bottom:20px;display:grid;gap:5px;color:white}
+.visual-tile small{font-size:11px;color:#e9cd98}
+.visual-tile strong{font-size:19px}
+.reveal-image:nth-child(2){transition-delay:.08s}.reveal-image:nth-child(3){transition-delay:.16s}.reveal-image:nth-child(4){transition-delay:.24s}.reveal-image:nth-child(5){transition-delay:.32s}
+@media(max-width:700px){.visual-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual-tile,.visual-tile:nth-child(4),.visual-tile:nth-child(5){grid-column:span 1;min-height:180px}.visual-tile:last-child{grid-column:1/-1}.visual-tile>span{right:14px;bottom:14px}.visual-tile strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.visual-tile,.visual-tile img,.visual-tile::before,.visual-tile::after{transition:none!important;transform:none!important}}
