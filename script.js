@@ -43,7 +43,7 @@ document.getElementById("checkoutButton").addEventListener("click",()=>{
   const lines=cart.map(i=>`• ${i.name} × ${i.qty} — ${i.price == null ? "السعر عند الطلب" : formatPrice(i.price*i.qty)}`).join("%0A");
   const total=cart.some(i=>i.price == null) ? "يُحدد عند الطلب" : formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));
   const message=encodeURIComponent(`مرحباً، أود طلب المنتجات التالية من متجر أصول:\n${cart.map(i=>`- ${i.name} × ${i.qty} — ${i.price == null ? "السعر عند الطلب" : formatPrice(i.price*i.qty)}`).join("\n")}\nالإجمالي: ${total}\nالاسم:\nالعنوان:\nرقم الهاتف:`);
-  window.open("https://wa.me/?text="+message,"_blank","noopener");
+  window.open("https://wa.me/249111040532?text="+message,"_blank","noopener");
 });
 document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();showToast("شكراً لاهتمامك! سيتم تفعيل الاشتراك عند ربط خدمة البريد.");e.target.reset()});
 document.getElementById("year").textContent=new Date().getFullYear();
