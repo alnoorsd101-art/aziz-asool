@@ -1,8 +1,10 @@
 name: Publish Aziz Asool store
 
 on:
-  push:
+  pull_request:
     branches: ["main"]
+  push:
+    branches: ["main", "agent/**"]
   workflow_dispatch:
 
 permissions:
@@ -11,11 +13,27 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "${{ github.workflow }}-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Run storefront smoke tests
+        run: npm test
+
   deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: quality
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
