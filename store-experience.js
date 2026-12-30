@@ -110,6 +110,12 @@
     const address = String(form.get("customerAddress") || "").trim();
     const notes = String(form.get("notes") || "").trim();
     if (!name || !phone || !region || !address) return;
+    const normalizedPhone = phone.replace(/[\\s()-]/g, "");
+    if (!/^\\+?\\d{8,15}$/.test(normalizedPhone)) {
+      showToast("يرجى إدخال رقم هاتف صحيح مع رمز الدولة عند الحاجة");
+      event.currentTarget.elements.customerPhone.focus();
+      return;
+    }
     const total = cart.some(item => item.price == null)
       ? "يُحدد بعد تأكيد أسعار المنتجات"
       : formatPrice(cart.reduce((sum, item) => sum + item.price * item.qty, 0));
