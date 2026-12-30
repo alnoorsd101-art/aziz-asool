@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aziz-asool.onrender.com/schemas/product.schema.json",
+  "title": "Aziz Asool Product",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "sku", "name", "category", "priceMinor", "currency", "status"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+    "description": { "type": "string", "maxLength": 4000 },
+    "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "priceMinor": { "type": ["integer", "null"], "minimum": 0 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "status": { "enum": ["draft", "active", "archived"] },
+    "stockQuantity": { "type": "integer", "minimum": 0 },
+    "image": { "type": "string", "format": "uri" },
+    "tag": { "type": "string", "maxLength": 80 },
+    "supplierCode": { "type": "string", "maxLength": 80 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}
