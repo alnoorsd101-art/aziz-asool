@@ -20,11 +20,27 @@ const products = [
   {id:19,name:"حذاء رياضي رجالي A330-1",category:"الأحذية",price:null,image:"https://wazirsarwan.com/cdn/shop/files/A330-1-Black-Fur-Lined.jpg?v=1790507145&width=3840",tag:"نموذج توريد",supplierUrl:"https://wazirsarwan.com/products/30-pairs-carton-mens-wholesale-sneaker-a330-1",supplierCode:"A330-1",supplierPrice:"3.63 دولار تقريباً للزوج قبل الشحن، والحد الأدنى 30 زوجاً للون/التصميم"},
   {id:20,name:"حذاء رياضي رجالي E8120",category:"الأحذية",price:null,image:"https://wazirsarwan.com/cdn/shop/files/E8120-Beige.jpg?v=1790507128&width=3840",tag:"نموذج توريد",supplierUrl:"https://wazirsarwan.com/products/30-pairs-carton-mens-wholesale-sneaker-e8120",supplierCode:"E8120",supplierPrice:"3.50 دولار تقريباً للزوج قبل الشحن، والحد الأدنى 30 زوجاً للون/التصميم"}
 ];
+const MAX_QUANTITY = 99;
+function readStoredArray(key) {
+  try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; }
+  catch { return []; }
+}
+function persist(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem("aziz-asool-cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch { cart = []; }
+const cartById = new Map();
+readStoredArray("aziz-asool-cart").forEach(item => {
+  const product = products.find(entry => entry.id === Number(item && item.id));
+  if (!product) return;
+  const qty = Math.min(MAX_QUANTITY, Math.max(1, Math.floor(Number(item.qty) || 1)));
+  const current = cartById.get(product.id);
+  cartById.set(product.id, { ...product, qty: Math.min(MAX_QUANTITY, qty + (current ? current.qty : 0)) });
+});
+cart = [...cartById.values()];
 let activeFilter = "الكل";
-let favorites = [];
-try { favorites = JSON.parse(localStorage.getItem("aziz-asool-favorites") || "[]"); if (!Array.isArray(favorites)) favorites = []; } catch { favorites = []; }
+let favorites = [...new Set(readStoredArray("aziz-asool-favorites").map(Number)
+  .filter(id => products.some(product => product.id === id)))];
+persist("aziz-asool-cart", cart);
+persist("aziz-asool-favorites", favorites);
 let sortMode = "default";
 const grid = document.getElementById("productGrid");
 const formatPrice = value => new Intl.NumberFormat("ar-SD").format(value) + " ج.س";
@@ -45,9 +61,9 @@ function updateCart(){
   const clear=document.querySelector(".clear-cart");if(clear)clear.remove();if(cart.length){const b=document.createElement("button");b.className="clear-cart";b.textContent="إفراغ السلة";document.getElementById("cartItems").appendChild(b)}
 }
 function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}
-function openCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);document.getElementById("cartOverlay").classList.toggle("open",open);document.getElementById("cartDrawer").setAttribute("aria-hidden",String(!open))}
-grid.addEventListener("click",e=>{const fav=e.target.closest("[data-favorite]");if(fav){const id=Number(fav.dataset.favorite);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("aziz-asool-favorites",JSON.stringify(favorites))}catch{}renderProducts();return}const btn=e.target.closest("[data-add]");if(!btn)return;const product=products.find(p=>p.id===Number(btn.dataset.add));const existing=cart.find(i=>i.id===product.id);existing?existing.qty++:cart.push({...product,qty:1});updateCart();showToast("تمت إضافة المنتج إلى السلة")});
-document.getElementById("cartItems").addEventListener("click",e=>{const remove=e.target.closest("[data-remove]");if(remove){const id=Number(remove.dataset.remove);cart=cart.filter(i=>i.id!==id);updateCart();showToast("تم حذف المنتج من السلة");return}const btn=e.target.closest("[data-qty]");if(!btn)return;const item=cart.find(i=>i.id===Number(btn.dataset.qty));if(!item)return;item.qty+=Number(btn.dataset.delta);if(item.qty<=0)cart=cart.filter(i=>i.id!==item.id);updateCart()});
+function openCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);document.getElementById("cartOverlay").classList.toggle("open",open);document.getElementById("cartDrawer").setAttribute("aria-hidden",String(!open));document.getElementById("cartToggle").setAttribute("aria-expanded",String(open))}
+grid.addEventListener("click",e=>{const fav=e.target.closest("[data-favorite]");if(fav){const id=Number(fav.dataset.favorite);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("aziz-asool-favorites",JSON.stringify(favorites))}catch{}renderProducts();return}const btn=e.target.closest("[data-add]");if(!btn)return;const product=products.find(p=>p.id===Number(btn.dataset.add));const existing=cart.find(i=>i.id===product.id);if(existing && existing.qty >= MAX_QUANTITY){showToast("وصلت إلى الحد الأقصى للكمية (99)");return}existing?existing.qty++:cart.push({...product,qty:1});updateCart();showToast("تمت إضافة المنتج إلى السلة")});
+document.getElementById("cartItems").addEventListener("click",e=>{const remove=e.target.closest("[data-remove]");if(remove){const id=Number(remove.dataset.remove);cart=cart.filter(i=>i.id!==id);updateCart();showToast("تم حذف المنتج من السلة");return}const btn=e.target.closest("[data-qty]");if(!btn)return;const item=cart.find(i=>i.id===Number(btn.dataset.qty));if(!item)return;const next=item.qty+Number(btn.dataset.delta);if(next>MAX_QUANTITY){showToast("الحد الأقصى للكمية 99");return}if(next<=0)cart=cart.filter(i=>i.id!==item.id);else item.qty=next;updateCart()});
 document.getElementById("searchInput").addEventListener("input",renderProducts);
 document.getElementById("sortSelect").addEventListener("change",e=>{sortMode=e.target.value;renderProducts()});
 document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===btn));renderProducts()}));
@@ -57,8 +73,8 @@ document.getElementById("cartClose").addEventListener("click",()=>openCart(false
 document.getElementById("cartDrawer").addEventListener("click",e=>{if(e.target.closest(".clear-cart")){cart=[];updateCart();showToast("تم إفراغ السلة")}});
 document.getElementById("cartOverlay").addEventListener("click",()=>openCart(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
-document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
-document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".main-nav").classList.remove("open")));
+document.getElementById("menuToggle").addEventListener("click",()=>{const nav=document.querySelector(".main-nav");const open=nav.classList.toggle("open");document.getElementById("menuToggle").setAttribute("aria-expanded",String(open))});
+document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".main-nav").classList.remove("open");document.getElementById("menuToggle").setAttribute("aria-expanded","false")}));
 document.getElementById("checkoutButton").addEventListener("click",()=>{
   if(!cart.length){showToast("أضف بعض المنتجات أولاً");return}
   const total=cart.some(i=>i.price == null) ? "يُحدد عند الطلب" : formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));
