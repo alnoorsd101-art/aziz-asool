@@ -1,0 +1,74 @@
+/* Aziz Asool storefront refresh — visual refinement layer. */
+:root{
+  --brand-ink:#171717;--brand-gold:#c49a58;--brand-paper:#f7f4ec;
+  --brand-line:#e8e0d4;--brand-muted:#77736d;
+}
+body{background:var(--brand-paper);color:var(--brand-ink)}
+.site-header{box-shadow:0 8px 28px rgba(23,23,23,.045)}
+.main-nav a{font-weight:600}
+.search-box{min-width:190px;transition:border-color .2s,box-shadow .2s}
+.search-box:focus-within{border-color:var(--brand-gold);box-shadow:0 0 0 3px rgba(196,154,88,.12)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0 48% 0 0;background:radial-gradient(circle at 20% 25%,rgba(196,154,88,.13),transparent 58%)}
+.hero-copy{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px}
+.hero .eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+.hero-visual{position:relative}
+.hero-visual::after{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid rgba(196,154,88,.42);pointer-events:none;z-index:-1}
+.hero-visual>img{object-fit:cover}
+.floating-card{backdrop-filter:blur(12px);background:rgba(255,255,255,.94)}
+.trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.trust-strip>div{justify-content:center;gap:11px}
+.category-card,.visual-tile,.showcase-card{overflow:hidden}
+.category-card span,.visual-tile span,.showcase-card span{z-index:2}
+.category-card:focus-visible,.visual-tile:focus-visible,.showcase-card:focus-visible{outline:3px solid var(--brand-gold);outline-offset:4px}
+.products-section{scroll-margin-top:100px}
+.products-section .section-heading{align-items:flex-end}
+.catalog-tools{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.filter-chip{font-weight:600}
+.sort-control{font-size:12px;color:var(--brand-muted)}
+.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.product-card{display:flex;flex-direction:column;min-width:0}
+.product-image{position:relative;overflow:hidden}
+.product-image img{transition:transform .45s ease}
+.product-card:hover .product-image img{transform:scale(1.045)}
+.product-info{flex:1}
+.product-info h3{overflow-wrap:anywhere}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-variant-numeric:tabular-nums}
+.add-button{flex:0 0 40px}
+.favorite-button{z-index:2}
+.empty-state{padding:30px 15px;text-align:center;color:var(--brand-muted);background:#faf8f3;border:1px dashed var(--brand-line)}
+.benefits-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step-card,.review-cards article,.faq-list details{background:rgba(255,255,255,.78)}
+.newsletter{gap:24px}
+.site-footer{align-items:center}
+:focus-visible{outline-color:var(--brand-gold)!important}
+@media(max-width:1000px){
+  .main-nav{gap:13px}
+  .search-box{min-width:150px}
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .site-header{box-shadow:0 5px 18px rgba(23,23,23,.06)}
+  .hero::before{inset:0}
+  .hero-visual::after{inset:8px -8px -8px 8px}
+  .trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}
+  .trust-strip>div{justify-content:flex-start}
+  .products-section .section-heading{align-items:stretch}
+  .catalog-tools{align-items:stretch;width:100%}
+  .sort-control{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sort-control select{max-width:65%}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .benefits-band{grid-template-columns:1fr;gap:20px}
+  .newsletter{gap:16px}
+}
+@media(max-width:390px){
+  .product-grid{gap:9px}
+  .product-info{padding-inline:9px}
+  .product-info h3{font-size:11px}
+  .price{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .product-image img{transition:none}
+}
