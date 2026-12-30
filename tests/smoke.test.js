@@ -69,3 +69,20 @@ test("PWA manifest is valid JSON and service worker cache version is updated", (
   assert.equal(manifest.dir, "rtl");
   assert.match(read("sw.js"), /aziz-asool-shell-v8/);
 });
+
+test("dynamic catalog and cart values are escaped before HTML rendering", () => {
+  const source = read("script.js");
+  assert.match(source, /function escapeHTML\(value\)/);
+  assert.match(source, /escapeHTML\(p\.name\)/);
+  assert.match(source, /escapeHTML\(p\.image\)/);
+  assert.match(source, /escapeHTML\(item\.name\)/);
+  assert.match(read("store-experience.js"), /escapeHTML\(product\.name\)/);
+  assert.match(read("store-experience.js"), /escapeHTML\(product\.supplierUrl\)/);
+});
+
+test("CI workflow runs syntax checks and the test suite on supported Node", () => {
+  const workflow = read(".github/workflows/quality.yml");
+  assert.match(workflow, /node-version: 20/);
+  assert.match(workflow, /npm run check/);
+  assert.match(workflow, /npm test/);
+});
