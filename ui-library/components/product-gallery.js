@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;const m=root.querySelector('.gallery-main'),a=[...root.querySelectorAll('.thumbs button')];a.forEach(b=>b.onclick=()=>{a.forEach(x=>x.classList.toggle('active',x===b));m.textContent=b.dataset.t;root.querySelector('.hint').textContent='عرض: '+b.dataset.t;});})();

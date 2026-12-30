@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;const b=root.querySelector('.menu'),n=root.querySelector('nav');b.onclick=()=>{const v=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(v));n.classList.toggle('open',v);};})();

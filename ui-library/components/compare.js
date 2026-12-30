@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;const a=[...root.querySelectorAll('input')],h=root.querySelector('.hint');a.forEach(b=>b.onchange=()=>{const s=a.filter(x=>x.checked);if(s.length>2){b.checked=false;h.textContent='يمكن اختيار منتجين فقط.';}else h.textContent=s.length?s.map(x=>x.value).join(' × '):'اختر حتى منتجين.';});})();

@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;root.querySelector('.btn').onclick=()=>root.dispatchEvent(new CustomEvent('store:navigate',{bubbles:true}));})();

@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;const b=root.querySelector('.wish');b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(v));b.textContent=v?'♥ تمت الإضافة':'♡ أضف إلى المفضلة';root.querySelector('.hint').textContent=v?'أضيف المنتج إلى مفضلتك.':'أزيل المنتج من المفضلة.';};})();
