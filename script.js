@@ -44,20 +44,26 @@ persist("aziz-asool-favorites", favorites);
 let sortMode = "default";
 const grid = document.getElementById("productGrid");
 const formatPrice = value => new Intl.NumberFormat("ar-SD").format(value) + " ج.س";
+// Escape catalog and persisted text before inserting it into HTML templates.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
 function renderProducts(){
   const term = document.getElementById("searchInput").value.trim().toLowerCase();
   let shown = products.filter(p => (activeFilter === "الكل" || (activeFilter === "المفضلة" ? favorites.includes(p.id) : p.category === activeFilter)) && (p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)));
   if (sortMode === "price-asc") shown.sort((a,b)=>(a.price ?? Number.MAX_SAFE_INTEGER)-(b.price ?? Number.MAX_SAFE_INTEGER));
   if (sortMode === "price-desc") shown.sort((a,b)=>(b.price ?? -1)-(a.price ?? -1));
   if (sortMode === "name") shown.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
-  grid.innerHTML = shown.map(p => `<article class="product-card"><div class="product-image"><button class="favorite-button ${favorites.includes(p.id) ? "active" : ""}" data-favorite="${p.id}" aria-label="${favorites.includes(p.id) ? "إزالة من" : "إضافة إلى"} المفضلة" aria-pressed="${favorites.includes(p.id)}">♥</button><img src="${p.image}" alt="${p.name}" width="700" height="700" loading="lazy" decoding="async" fetchpriority="low">${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}</div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><span class="price">${p.price == null ? "السعر عند الطلب" : formatPrice(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="أضف ${p.name} إلى السلة">+</button></div></div></article>`).join("");
+  grid.innerHTML = shown.map(p => `<article class="product-card"><div class="product-image"><button class="favorite-button ${favorites.includes(p.id) ? "active" : ""}" data-favorite="${p.id}" aria-label="${favorites.includes(p.id) ? "إزالة من" : "إضافة إلى"} المفضلة" aria-pressed="${favorites.includes(p.id)}">♥</button><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" width="700" height="700" loading="lazy" decoding="async" fetchpriority="low">${p.tag ? `<span class="product-tag">${escapeHTML(p.tag)}</span>` : ""}</div><div class="product-info"><span class="product-category">${escapeHTML(p.category)}</span><h3>${escapeHTML(p.name)}</h3><div class="product-bottom"><span class="price">${p.price == null ? "السعر عند الطلب" : formatPrice(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="أضف ${escapeHTML(p.name)} إلى السلة">+</button></div></div></article>`).join("");
   document.getElementById("emptyState").hidden = shown.length !== 0;
 }
 function updateCart(){
   try { localStorage.setItem("aziz-asool-cart", JSON.stringify(cart)); } catch {}
   document.getElementById("cartCount").textContent = cart.reduce((sum,item)=>sum+item.qty,0);
   document.getElementById("cartTotal").textContent = cart.some(item=>item.price == null) ? "يُحدد عند الطلب" : formatPrice(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
-  document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>`<div class="cart-item"><img src="${item.image}" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="cart-item-info"><strong>${item.name}</strong><small>${item.price == null ? "السعر عند الطلب" : formatPrice(item.price)}</small><div class="quantity-controls"><button data-qty="${item.id}" data-delta="-1" aria-label="تقليل الكمية">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1" aria-label="زيادة الكمية">+</button><button class="cart-item-remove" data-remove="${item.id}" aria-label="حذف ${item.name} من السلة">حذف</button></div></div></div>`).join("") : '<p class="cart-empty">سلتك فارغة حالياً.</p>';
+  document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item=>`<div class="cart-item"><img src="${escapeHTML(item.image)}" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="cart-item-info"><strong>${escapeHTML(item.name)}</strong><small>${item.price == null ? "السعر عند الطلب" : formatPrice(item.price)}</small><div class="quantity-controls"><button data-qty="${item.id}" data-delta="-1" aria-label="تقليل الكمية">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1" aria-label="زيادة الكمية">+</button><button class="cart-item-remove" data-remove="${item.id}" aria-label="حذف ${escapeHTML(item.name)} من السلة">حذف</button></div></div></div>`).join("") : '<p class="cart-empty">سلتك فارغة حالياً.</p>';
   const clear=document.querySelector(".clear-cart");if(clear)clear.remove();if(cart.length){const b=document.createElement("button");b.className="clear-cart";b.textContent="إفراغ السلة";document.getElementById("cartItems").appendChild(b)}
 }
 function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}

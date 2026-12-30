@@ -59,13 +59,13 @@
     const content = document.getElementById("productDialogContent");
     const price = product.price == null ? "السعر يُؤكد عبر واتساب قبل اعتماد الطلب" : formatPrice(product.price);
     content.innerHTML = `
-      <img class="dialog-product-image" src="${product.image}" alt="${product.name}" loading="lazy">
-      <span class="product-category">${product.category}</span>
-      <h2 id="productDialogTitle">${product.name}</h2>
+      <img class="dialog-product-image" src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+      <span class="product-category">${escapeHTML(product.category)}</span>
+      <h2 id="productDialogTitle">${escapeHTML(product.name)}</h2>
       <p class="dialog-product-price">${price}</p>
       <p class="dialog-intro">لضمان دقة المعلومات، يرجى التواصل معنا لتأكيد المواصفات والتوفر قبل إتمام الطلب. الصورة المعروضة من كتالوج المورد وقد تتغير الألوان والمخزونات.</p>
       <div class="dialog-trust-note">التوصيل وتكلفته وموعده يتم تأكيدها معك قبل اعتماد الطلب.</div>
-      ${product.supplierUrl ? `<div class="dialog-trust-note">موديل المورد: ${product.supplierCode}. ${product.supplierPrice}. <a href="${product.supplierUrl}" target="_blank" rel="noopener noreferrer">عرض المنتج لدى المورد</a></div>` : ""}
+      ${product.supplierUrl ? `<div class="dialog-trust-note">موديل المورد: ${escapeHTML(product.supplierCode)}. ${escapeHTML(product.supplierPrice)}. <a href="${escapeHTML(product.supplierUrl)}" target="_blank" rel="noopener noreferrer">عرض المنتج لدى المورد</a></div>` : ""}
       <button class="primary-button dialog-add-button" type="button" data-dialog-add="${product.id}">أضف إلى السلة</button>`;
     detailsDialog.showModal();
   });
