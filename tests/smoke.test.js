@@ -53,6 +53,16 @@ test("legal pages are linked from the storefront and included in the sitemap", (
   }
 });
 
+test("product and order schemas are valid JSON with explicit lifecycle fields", () => {
+  const product = JSON.parse(read("schemas/product.schema.json"));
+  const order = JSON.parse(read("schemas/order.schema.json"));
+  assert.ok(product.properties.stockQuantity);
+  assert.deepEqual(order.properties.status.enum, [
+    "pending_review", "confirmed", "processing", "shipped", "delivered", "cancelled", "returned"
+  ]);
+  assert.equal(order.properties.items.items.properties.quantity.maximum, 99);
+});
+
 test("PWA manifest is valid JSON and service worker cache version is updated", () => {
   const manifest = JSON.parse(read("manifest.webmanifest"));
   assert.equal(manifest.lang, "ar");

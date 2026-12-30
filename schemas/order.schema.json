@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aziz Asool Order",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "status", "currency", "customer", "items", "createdAt"],
+  "properties": {
+    "id": { "type": "string", "minLength": 8, "maxLength": 64 },
+    "status": { "enum": ["pending_review", "confirmed", "processing", "shipped", "delivered", "cancelled", "returned"] },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "customer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "phone", "region", "address"],
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 24 },
+        "region": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["productId", "sku", "nameSnapshot", "quantity"],
+        "properties": {
+          "productId": { "type": "integer", "minimum": 1 },
+          "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "nameSnapshot": { "type": "string", "minLength": 1, "maxLength": 180 },
+          "unitPriceMinor": { "type": ["integer", "null"], "minimum": 0 },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 99 }
+        }
+      }
+    },
+    "subtotalMinor": { "type": "integer", "minimum": 0 },
+    "shippingMinor": { "type": "integer", "minimum": 0 },
+    "totalMinor": { "type": "integer", "minimum": 0 },
+    "paymentMethod": { "enum": ["cash_on_delivery"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}
