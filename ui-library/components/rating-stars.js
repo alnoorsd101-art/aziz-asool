@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;const a=[...root.querySelectorAll('.stars button')],h=root.querySelector('.hint');a.forEach(b=>b.onclick=()=>{const v=+b.dataset.v;a.forEach(x=>x.textContent=+x.dataset.v<=v?'★':'☆');h.textContent='تقييمك '+v+' من 5';});})();

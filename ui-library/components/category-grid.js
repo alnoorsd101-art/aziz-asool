@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;root.querySelectorAll('.tile').forEach(b=>b.onclick=()=>root.querySelector('.hint').textContent='تم اختيار '+b.querySelector('b').textContent);})();

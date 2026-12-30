@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;const d=root.querySelector('dialog');root.querySelector('.open').onclick=()=>d.showModal();root.querySelector('.close').onclick=()=>d.close();root.querySelector('.done').onclick=()=>{root.querySelector('.hint').textContent='تمت الإضافة إلى السلة التجريبية.';d.close();};})();

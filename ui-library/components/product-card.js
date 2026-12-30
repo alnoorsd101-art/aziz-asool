@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;root.querySelector('.add').onclick=()=>root.querySelector('.hint').textContent='أضيف المنتج إلى السلة التجريبية.';const h=root.querySelector('.heart');h.onclick=()=>{const v=h.getAttribute('aria-pressed')!=='true';h.setAttribute('aria-pressed',String(v));h.textContent=v?'♥':'♡';};})();

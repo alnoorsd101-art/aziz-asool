@@ -1,0 +1,1 @@
+(()=>{'use strict';const root=document.getElementById('component-root');if(!root)return;let p=1;const s=root.querySelector('.status'),a=root.querySelector('.prev'),b=root.querySelector('.next');function draw(){s.textContent='الصفحة '+p+' من 5';a.disabled=p===1;b.disabled=p===5;}a.onclick=()=>{p=Math.max(1,p-1);draw();};b.onclick=()=>{p=Math.min(5,p+1);draw();};})();
