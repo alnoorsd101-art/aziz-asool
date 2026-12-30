@@ -32,6 +32,7 @@ jobs:
         run: npm test
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: quality
     environment:
       name: github-pages
